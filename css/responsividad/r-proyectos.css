@@ -1,7 +1,29 @@
 /* ================== PROYECTOS: RESPONSIVE ================== */
+/* En 1 columna el orden visual sigue el orden del HTML:
+   SViaje, Dimusal, Vegánimo, ConsoleXpress, Tulip,
+   Animación 3D, Banners, Contabilidad, Quintessence */
 
-/* LAPTOP (≤ 1440px) */
-@media (max-width: 1440px) {}
+/* LAPTOP (≤ 1440px) → mismo layout de PC, filas un poco más bajas */
+@media (max-width: 1440px) {
+  .proyectos {
+    padding: 30px 60px;
+  }
+
+  .grid-proyectos:not(.grid-simple) {
+    grid-template-rows: repeat(6, 250px);
+  }
+}
+
+/* LAPTOP PEQUEÑA (≤ 1200px) */
+@media (max-width: 1200px) {
+  .proyectos {
+    padding: 30px 40px;
+  }
+
+  .grid-proyectos:not(.grid-simple) {
+    grid-template-rows: repeat(6, 220px);
+  }
+}
 
 /* TABLET GRANDE (≤ 1024px) → 1 columna */
 @media (max-width: 1024px) {
@@ -9,7 +31,8 @@
     padding: 40px 32px 60px;
   }
 
-  .grid-proyectos {
+  .grid-proyectos,
+  .grid-proyectos:not(.grid-simple) {
     grid-template-columns: 1fr;
     grid-template-rows: none;
     grid-auto-rows: 260px;
@@ -18,7 +41,7 @@
     gap: 16px;
   }
 
-  /* reinicia TODAS las tarjetas, incluida .div0 */
+  /* reinicia TODAS las tarjetas (div0 … div8) */
   .grid-proyectos .proyecto-item {
     grid-area: auto;
     min-height: 0;
@@ -36,7 +59,8 @@
     text-align: center;
   }
 
-  .grid-proyectos {
+  .grid-proyectos,
+  .grid-proyectos:not(.grid-simple) {
     grid-auto-rows: 220px;
     gap: 14px;
     max-width: 100%;
@@ -49,7 +73,8 @@
     padding: 30px 18px 50px;
   }
 
-  .grid-proyectos {
+  .grid-proyectos,
+  .grid-proyectos:not(.grid-simple) {
     grid-auto-rows: 190px;
     gap: 12px;
   }
@@ -76,7 +101,9 @@
 
 /* MÓVIL PEQUEÑO (≤ 360px) */
 @media (max-width: 360px) {
-  .grid-proyectos {
+
+  .grid-proyectos,
+  .grid-proyectos:not(.grid-simple) {
     grid-auto-rows: 170px;
   }
 
